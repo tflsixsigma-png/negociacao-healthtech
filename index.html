@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulação de Negociação — Prof. Thiago Lima</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0d0f0e;
+    color: #e8ede9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .eyebrow {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #666;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .sub {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: #666;
+    font-size: 1.05rem;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+  }
+  .card {
+    background: #141716;
+    border: 1.5px solid #252a27;
+    border-radius: 12px;
+    padding: 28px 26px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.15s;
+    display: block;
+  }
+  .card:hover { border-color: #b8f5a0; transform: translateY(-2px); }
+  .card-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+  .card-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-desc { font-size: 0.8rem; color: #888; line-height: 1.65; }
+  .card-startup { border-left: 3px solid #3b6fa0; }
+  .card-startup:hover { border-color: #3b6fa0; }
+  .card-clinic  { border-left: 3px solid #a07a3b; }
+  .card-clinic:hover  { border-color: #a07a3b; }
+  .card-term    { border-left: 3px solid #1e7a40; }
+  .card-term:hover    { border-color: #1e7a40; }
+  .card-caso    { border-left: 3px solid #666; }
+  .badge {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    color: #888;
+  }
+  .badge-startup { border-color: #3b6fa0; color: #3b6fa0; }
+  .badge-clinic  { border-color: #a07a3b; color: #a07a3b; }
+  .badge-todos   { border-color: #555; color: #888; }
+  .footer {
+    margin-top: 48px;
+    font-size: 0.72rem;
+    color: #444;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">Workshop de Negociação Estratégica · 10/03/2026</div>
+  <h1>A Parceria HealthTech</h1>
+  <div class="sub">Simulação de Negociação · Prof. Thiago Lima, PhD</div>
+
+  <div class="cards">
+    <a class="card card-caso" href="caso_resumo.html">
+      <span class="card-icon">📋</span>
+      <div class="card-label">Todos os participantes</div>
+      <div class="card-title">O Caso</div>
+      <div class="card-desc">Cenário, partes envolvidas, cláusulas em jogo, estrutura e regras da simulação.</div>
+      <span class="badge badge-todos">Leia primeiro</span>
+    </a>
+
+    <a class="card card-startup" href="canvas_startup.html">
+      <span class="card-icon">🚀</span>
+      <div class="card-label">Grupo A — Confidencial</div>
+      <div class="card-title">Canvas da Startup</div>
+      <div class="card-desc">Seus números, limites, interesses reais, MAPAN e perguntas para fazer na mesa.</div>
+      <span class="badge badge-startup">Somente Grupo A</span>
+    </a>
+
+    <a class="card card-clinic" href="canvas_clinica.html">
+      <span class="card-icon">🏥</span>
+      <div class="card-label">Grupo B — Confidencial</div>
+      <div class="card-title">Canvas da Clínica</div>
+      <div class="card-desc">Seus números, limites, interesses reais, MAPAN e perguntas para fazer na mesa.</div>
+      <span class="badge badge-clinic">Somente Grupo B</span>
+    </a>
+
+    <a class="card card-term" href="term_sheet_digital.html">
+      <span class="card-icon">✍️</span>
+      <div class="card-label">Ao final da negociação</div>
+      <div class="card-title">Term Sheet</div>
+      <div class="card-desc">Registre as cláusulas acordadas. Cálculo automático de receita mensal incluído.</div>
+      <span class="badge badge-todos">Ambos os grupos</span>
+    </a>
+  </div>
+
+  <div class="footer">Prof. Thiago Lima, PhD · Uso exclusivo neste workshop</div>
+
+</body>
+</html>

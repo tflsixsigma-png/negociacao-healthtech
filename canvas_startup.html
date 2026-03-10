@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canvas — Startup (Vendedor)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f5fb;
+    color: #1a1a18;
+    min-height: 100vh;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 44px 40px; }
+
+  /* HEADER */
+  .doc-header {
+    background: #1e3a5c;
+    color: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .group-badge {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #7aaddb;
+    margin-bottom: 8px;
+  }
+  .doc-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .doc-sub { font-size: 0.85rem; color: #aac4de; margin-top: 4px; }
+  .confidential {
+    background: #c0392b;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  /* CONTEXT */
+  .context-strip {
+    background: #ddeaf7;
+    border-left: 4px solid #3b6fa0;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: #1e3a5c;
+  }
+  .context-strip strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: #3b6fa0; margin-bottom: 6px; }
+
+  /* CANVAS GRID */
+  .canvas { display: grid; gap: 14px; margin-bottom: 20px; }
+
+  .canvas-row-2 { grid-template-columns: 1fr 1fr; display: grid; gap: 14px; }
+  .canvas-row-3 { grid-template-columns: 1fr 1fr 1fr; display: grid; gap: 14px; }
+  .canvas-row-1 { display: grid; gap: 14px; }
+
+  .cell {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 20px;
+    border: 1.5px solid #c8daf0;
+  }
+  .cell-title {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3b6fa0;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .cell-icon { font-size: 1.2rem; margin-bottom: 6px; display: block; }
+
+  /* NEGOTIATION VARS */
+  .var-table { width: 100%; border-collapse: collapse; }
+  .var-table th {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e0e8f0;
+  }
+  .var-table td {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    border-bottom: 1px solid #f0f4f8;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .var-table tr:last-child td { border-bottom: none; }
+  .ideal { color: #1e7a40; font-weight: 600; }
+  .min   { color: #c0392b; font-weight: 600; }
+  .flex  { color: #a07a3b; }
+
+  /* ITEMS */
+  .item { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f4f8; align-items: flex-start; font-size: 0.83rem; line-height: 1.55; }
+  .item:last-child { border-bottom: none; }
+  .bullet { color: #3b6fa0; font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+  .bullet-warn { color: #c0392b; }
+  .bullet-ok   { color: #1e7a40; }
+
+  /* QUESTIONS */
+  .q-item {
+    background: #f5f9ff;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 8px;
+    border-left: 3px solid #3b6fa0;
+    font-style: italic;
+  }
+  .q-item:last-child { margin-bottom: 0; }
+
+  /* ALERT BOX */
+  .alert {
+    background: #fff3cd;
+    border: 1.5px solid #e8d07a;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: #5a4500;
+  }
+  .alert strong { color: #1a1a18; }
+
+  /* MAPAN */
+  .mapan-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mapan-box { border-radius: 7px; padding: 12px 14px; font-size: 0.8rem; line-height: 1.65; }
+  .mapan-yours { background: #e8f0fb; border: 1.5px solid #3b6fa0; }
+  .mapan-their { background: #fdf1e8; border: 1.5px solid #a07a3b; }
+  .mapan-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 6px; }
+  .mapan-yours .mapan-label { color: #3b6fa0; }
+  .mapan-their .mapan-label { color: #a07a3b; }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 28px; }
+    .cell { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-header">
+    <div>
+      <div class="group-badge">Grupo A · Canvas de Negociação</div>
+      <div class="doc-title">Startup (Vendedor)</div>
+      <div class="doc-sub">Workshop de Negociação Estratégica · Prof. Thiago Lima, PhD · 10/03/2026</div>
+    </div>
+    <div class="confidential">Confidencial</div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <div class="context-strip">
+    <strong>Quem você é</strong>
+    Você fundou uma startup de saúde digital há 2 anos. O app monitora pacientes crônicos e alerta médicos em tempo real. Funcionou: <strong>300 usuários ativos</strong>, bons feedbacks. O problema: <strong>5 meses de caixa</strong>. Essa parceria pode ser o ponto de virada — mas não pode parecer desesperado.
+  </div>
+
+  <!-- LINHA 1: VARIÁVEIS + MAPAN -->
+  <div class="canvas-row-2" style="margin-bottom:14px">
+
+    <!-- VARIÁVEIS DE NEGOCIAÇÃO -->
+    <div class="cell" style="grid-column: span 2">
+      <div class="cell-title">📊 Variáveis de Negociação — Seus Números</div>
+      <table class="var-table">
+        <thead>
+          <tr>
+            <th>Cláusula</th>
+            <th>Sua posição ideal</th>
+            <th>Seu limite mínimo</th>
+            <th>Flexibilidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>💰 Preço/paciente/mês</strong></td>
+            <td class="ideal">R$ 35 — garante margem e fôlego</td>
+            <td class="min">R$ 22 — abaixo disso, inviável</td>
+            <td class="flex">Pode ceder se ganhar em outro ponto (prazo, treinamento)</td>
+          </tr>
+          <tr>
+            <td><strong>📅 Prazo do contrato</strong></td>
+            <td class="ideal">12 meses — previsibilidade para captar investimento</td>
+            <td class="min">12 meses é quase inegociável</td>
+            <td class="flex">Aceita cláusula de revisão em 6 meses</td>
+          </tr>
+          <tr>
+            <td><strong>📍 Exclusividade</strong></td>
+            <td class="ideal">Não quer — precisa de outros clientes</td>
+            <td class="min">Exclusividade total é limitante</td>
+            <td class="flex">Aceita exclusividade local por 6–12 meses em troca de preço ou prazo melhor</td>
+          </tr>
+          <tr>
+            <td><strong>🎓 Treinamento</strong></td>
+            <td class="ideal">Custeado pela clínica</td>
+            <td class="min">Não tem equipe disponível</td>
+            <td class="flex">Startup treina se clínica pagar taxa única ou aceitar preço maior</td>
+          </tr>
+          <tr>
+            <td><strong>🎨 Personalização</strong></td>
+            <td class="ideal">Logo + cores: OK</td>
+            <td class="min">Nada que exija desenvolvimento pesado</td>
+            <td class="flex">Totalmente viável — baixo custo, use como moeda de troca</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LINHA 2: MAPAN + ALERTAS -->
+  <div class="canvas-row-2" style="margin-bottom:14px">
+    <div class="cell">
+      <div class="cell-title">🔄 MAPAN — Suas Alternativas</div>
+      <div class="mapan-row">
+        <div class="mapan-box mapan-yours">
+          <div class="mapan-label">Sua alternativa (fraca)</div>
+          Hospital público demonstrou interesse — mas o processo leva <strong>6 meses</strong> e a verba é incerta. Na prática, não existe no curto prazo.
+        </div>
+        <div class="mapan-box mapan-their">
+          <div class="mapan-label">Alternativa deles (provável)</div>
+          App mais antigo por R$18/pac. Funciona, mas não impressiona. Você não sabe se isso os envergonharia — pode ser um ponto de pressão.
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:0.78rem;color:#666;font-style:italic">→ Sua alternativa é fraca. Mas eles provavelmente não sabem disso.</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-title">⚡ Pressões e Urgências</div>
+      <div class="item"><span class="bullet bullet-warn">▲</span><span><strong>5 meses de caixa</strong> — você PRECISA fechar logo. Não deixe isso aparecer na mesa.</span></div>
+      <div class="item"><span class="bullet bullet-warn">▲</span><span>Sem receita previsível, não consegue atrair investidores. O contrato de 12 meses resolve isso.</span></div>
+      <div class="item"><span class="bullet bullet-ok">●</span><span>Alguém da diretoria da clínica ficou <strong>muito entusiasmado</strong> na demo. Isso é vantagem sua — mas não force.</span></div>
+      <div class="item"><span class="bullet bullet-ok">●</span><span>Personalização custa pouco para você e vale muito simbolicamente para eles. Use isso.</span></div>
+    </div>
+  </div>
+
+  <!-- LINHA 3: INTERESSES / O QUE PERGUNTAR / CUIDADOS -->
+  <div class="canvas-row-3" style="margin-bottom:14px">
+    <div class="cell">
+      <div class="cell-title">🎯 Seus Interesses Reais</div>
+      <div class="item"><span class="bullet">→</span><span>Receita imediata e previsível</span></div>
+      <div class="item"><span class="bullet">→</span><span>Contrato longo para viabilizar captação</span></div>
+      <div class="item"><span class="bullet">→</span><span>Liberdade para vender para outras clínicas</span></div>
+      <div class="item"><span class="bullet">→</span><span>Não comprometer a equipe com suporte pesado</span></div>
+      <div class="item"><span class="bullet">→</span><span>Referência de cliente para o pitch de investimento</span></div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-title">❓ Perguntas para Fazer na Mesa</div>
+      <div class="q-item">"Por que a exclusividade é importante para vocês?"</div>
+      <div class="q-item">"Em quanto tempo vocês precisam que o projeto esteja rodando?"</div>
+      <div class="q-item">"O que seria sucesso para vocês após 6 meses?"</div>
+      <div class="q-item">"Quem mais dentro da clínica precisa aprovar isso?"</div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-title">⚠️ Cuidados na Negociação</div>
+      <div class="item"><span class="bullet bullet-warn">!</span><span>Não abra com o mínimo. Comece em R$35.</span></div>
+      <div class="item"><span class="bullet bullet-warn">!</span><span>Se pressionarem no preço, negocie outro ponto antes de ceder.</span></div>
+      <div class="item"><span class="bullet bullet-warn">!</span><span>Não demonstre urgência — pareça calmo e preparado.</span></div>
+      <div class="item"><span class="bullet bullet-warn">!</span><span>Nunca ceda exclusividade sem pedir algo em troca.</span></div>
+    </div>
+  </div>
+
+  <!-- ALERTA FINAL -->
+  <div class="alert">
+    <strong>Lembre-se:</strong> sua pressão de tempo é real, mas não precisa ser visível. Quem parece calmo e preparado negocia melhor — mesmo quando está com o coração acelerado. <strong>Prepare-se, faça perguntas e ouça antes de falar.</strong>
+  </div>
+
+</div>
+</body>
+</html>
